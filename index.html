@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LOVE_LETTER.tex — 7,000 Words in 52 Languages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="page-shell" id="pageShell">
+    <!-- TOP INTERACTIVE PORTRAIT STAGE -->
+    <section class="stage-card" id="stageCard">
+      <canvas id="portraitCanvas" aria-label="Interactive typographic portrait made of I love you in 52 languages"></canvas>
+
+      <!-- Initial build loader -->
+      <div class="loader-overlay" id="loaderOverlay">
+        <div class="loader-spinner"></div>
+        <div class="loader-text">composing 7,188 words in 52 languages…</div>
+      </div>
+
+      <!-- Top-Left Technical HUD -->
+      <div class="hud hud-top-left">
+        <div class="hud-title">LOVE_LETTER.tex</div>
+        <div class="hud-sub" id="hudAuthor">made with love</div>
+        <div class="hud-meta" id="hudCounts">words 38 · langs 52</div>
+      </div>
+
+      <!-- Top-Right Telemetry HUD -->
+      <div class="hud hud-top-right">
+        <div class="hud-time" id="hudTime">00:21</div>
+        <div class="hud-phase">
+          <span class="phase-dot" id="phaseDot"></span>
+          <span id="hudPhaseText">ZOOM OUT · 1 sentence</span>
+        </div>
+        <div class="hud-zoom" id="hudZoom">zoom 39.0×</div>
+      </div>
+
+      <!-- Floating Poetic Subtitle (supports 2 lines + heart) -->
+      <div class="floating-caption" id="floatingCaption"></div>
+
+      <!-- Hover / Spotlight Language Tooltip Badge -->
+      <div class="lang-tooltip" id="langTooltip" aria-hidden="true">
+        <span class="tooltip-lang" id="tooltipLang">HINDI</span>
+        <span class="tooltip-sep">·</span>
+        <span class="tooltip-phrase" id="tooltipPhrase">मैं तुमसे प्यार करता हूँ</span>
+      </div>
+
+      <!-- Compact Action Controls -->
+      <div class="stage-actions">
+        <button class="icon-btn" id="btnPlayPause" title="Pause / Resume Animation" aria-label="Pause or resume animation">
+          <span id="playPauseIcon">❚❚</span>
+        </button>
+        <button class="icon-btn" id="btnToggleCode" title="Toggle Cinema Mode" aria-label="Toggle cinema mode">
+          <span>&lt;/&gt;</span>
+        </button>
+        <label class="icon-btn" title="Upload Another Photo" aria-label="Upload another photo">
+          <span>📷</span>
+          <input type="file" id="photoUpload" accept="image/*" hidden />
+        </label>
+        <button class="icon-btn" id="btnSnapshot" title="Save PNG Snapshot" aria-label="Save snapshot">
+          <span>↓</span>
+        </button>
+      </div>
+
+      <!-- Bottom Chapter Progress Bar -->
+      <div class="chapter-bar" id="chapterBar">
+        <nav class="chapter-nav" aria-label="Portrait story chapters">
+          <button class="chapter-btn active" data-chapter="word">WORD</button>
+          <button class="chapter-btn" data-chapter="portrait">PORTRAIT</button>
+          <button class="chapter-btn" data-chapter="eye">EYE</button>
+          <button class="chapter-btn" data-chapter="lips">LIPS</button>
+          <button class="chapter-btn" data-chapter="ring">RING</button>
+          <button class="chapter-btn" data-chapter="hair">HAIR</button>
+          <button class="chapter-btn" data-chapter="loop">WORD</button>
+        </nav>
+        <div class="chapter-track" id="chapterTrack">
+          <div class="chapter-fill" id="chapterFill">
+            <span class="chapter-head"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER POV CAPTION -->
+    <div class="pov-banner" id="povBanner">
+      <p>POV: I wrote "I love you" 7,000 times...</p>
+      <p>till the letter became you <span class="heart-white">🤍</span></p>
+    </div>
+
+    <!-- BOTTOM LIVE-TYPING CODE TERMINAL -->
+    <section class="code-card" id="codeCard" aria-label="Live code animation">
+      <div class="code-header">
+        <div class="window-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="code-filename">love-letter.js</div>
+      </div>
+
+      <div class="code-body" id="codeBody"></div>
+
+      <div class="code-footer">
+        <div class="footer-left">
+          <span class="live-dot"></span>
+          <span>live</span>
+          <span class="sep">·</span>
+          <span>canvas · lod</span>
+          <span class="sep">·</span>
+          <span id="codeStatusPhase">zoom out</span>
+          <span class="sep">·</span>
+          <span id="codeStatusPct">0%</span>
+        </div>
+        <div class="footer-right">I LOVE YOU IN 52 LANGUAGES · MADE WITH CODE</div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE HINT FOOTER -->
+    <footer class="page-footer">
+      <span>Move cursor / touch to reveal colour &amp; languages</span>
+      <span class="sep">·</span>
+      <span>Scroll to zoom</span>
+      <span class="sep">·</span>
+      <span>Click any chapter</span>
+    </footer>
+  </main>
+
+  <script src="js/languages.js"></script>
+  <script src="js/photo-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
